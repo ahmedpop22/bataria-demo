@@ -135,6 +135,8 @@ h2{font-size:19px}
 /* product cards */
 .pcards{display:grid;gap:10px;margin-top:12px}
 .pcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:13px}
+.pcard--brandonly{border-style:dashed;background:linear-gradient(180deg,#0C1119,#0A0E15)}
+.pcard--brandonly .pcard__model{color:var(--muted)}
 .pcard__top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .pcard__brand{font-weight:800;font-size:15px;color:#fff;display:flex;flex-direction:column;line-height:1.2;padding-inline-start:9px;border-inline-start:3px solid var(--bc,#555)}
 .pcard__brand small{font-size:9.5px;letter-spacing:1px;color:var(--muted2);font-weight:600;margin-top:2px}
