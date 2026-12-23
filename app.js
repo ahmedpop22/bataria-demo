@@ -17,11 +17,22 @@
   }
   function disp(i) { return (PH[i] || {}).disp || ''; }
 
+  function navLinks() {
+    var page = (location.pathname.split('/').pop() || 'index.html');
+    var items = [{ href: 'index.html', t: 'الرئيسية' }].concat((D.families || []).map(function (f) {
+      return { href: f.slug, t: f.title };
+    })).concat([{ href: 'brands.html', t: 'الماركات' }]);
+    return items.map(function (it) {
+      return '<a href="' + it.href + '"' + (it.href === page ? ' aria-current="page"' : '') + '>' + it.t + '</a>';
+    }).join('');
+  }
+
   function header() {
     return '<div class="bar"><div class="wrap bar__in">' +
       '<a class="logo" href="index.html" aria-label="' + NAME + '">' +
-      '<img class="logo__img" src="logo.png" alt="" width="80" height="80">' +
+      '<img class="logo__img" src="logo.png" alt="" width="112" height="38">' +
       '<span class="logo__name">' + NAME + '</span></a>' +
+      '<nav class="bar__nav">' + navLinks() + '</nav>' +
       '<span class="bar__sp"></span>' +
       '<a class="iconbtn iconbtn--wa" data-wa href="' + wa(GREET) + '" aria-label="كلّمنا على واتساب">' + ICON_WA + '</a>' +
       '</div></div>';
